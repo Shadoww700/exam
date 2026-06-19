@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
-    <link rel="stylesheet" href="">
+    <link rel="stylesheet" href="{% static 'css/contact_list.css' %}">
 </head>
 <body>
     <a href="{% url 'create' %}">Create</a>
@@ -16,8 +16,10 @@
         {% endif %}
         <p>{{ contact.updated_at }}</p>
         <p>{{ contact.created_at }}</p>
-        <a href=""></a>
-        <a href=""></a>
+        <a href="{% url 'edit' contact.id %}">Edit</a>
+        <a href="{% url 'delete' contact.id %}">Delete</a>
+        <a href="{% url 'logout' %}">Logout</a>
+        
     {% empty %}
         Not any contacts
     {% endfor %}

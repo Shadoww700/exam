@@ -7,7 +7,7 @@ class Contacts(models.Model):
     user = models.ForeignKey(User,on_delete=models.CASCADE)
     name = models.CharField(max_length=255)
     phone_number = models.CharField(max_length=30)
-    image = models.ImageField(null=True,blank=True)
+    image = models.ImageField(upload_to='photo',null=True,blank=True)
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 

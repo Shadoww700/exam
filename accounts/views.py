@@ -4,7 +4,6 @@ from django.contrib.auth.decorators import login_required
 USER = get_user_model()
 
 
-
 def register(req):
 
     if req.method == 'POST':
@@ -20,7 +19,6 @@ def register(req):
         
         return redirect('login')
     return render(req,'account/register.html')
-
 
 
 def login_view(req):
@@ -39,7 +37,6 @@ def login_view(req):
             return redirect('contacts')
         
     return render(req,'account/login.html')
-
 
 
 def logout_v(req):
