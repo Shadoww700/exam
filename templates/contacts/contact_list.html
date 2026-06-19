@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="">
+</head>
+<body>
+    <a href="{% url 'create' %}">Create</a>
+    {% for contact in  contacts %}
+        <p>{{ contact.name }}</p>
+        <p>{{ contact.phone_number }}</p>
+        {% if image %}
+            {{ contact.image.url }}
+        {% endif %}
+        <p>{{ contact.updated_at }}</p>
+        <p>{{ contact.created_at }}</p>
+        <a href=""></a>
+        <a href=""></a>
+    {% empty %}
+        Not any contacts
+    {% endfor %}
+</body>
+</html>
